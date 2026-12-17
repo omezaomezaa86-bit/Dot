@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dot</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#6c4cf1">
+<style>
+:root{--bg:#f6f5fb;--card:#fff;--tx:#17151f;--mu:#6d6a7c;--ac:#6c4cf1;--ln:#e4e1f0}
+@media(prefers-color-scheme:dark){:root{--bg:#121118;--card:#1c1a25;--tx:#f1effa;--mu:#9d99ae;--ln:#2e2b3b}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.7 system-ui,sans-serif;background:var(--bg);color:var(--tx);height:100dvh;display:flex;flex-direction:column}
+header{padding:10px 16px;font-weight:700;font-size:20px;color:var(--ac)}
+main{flex:1;overflow:auto;padding:0 12px 12px;width:100%;max-width:760px;margin:auto}
+section{display:none}section.on{display:block}
+nav{display:flex;border-top:1px solid var(--ln);background:var(--card)}
+nav button{flex:1;background:none;color:var(--mu);border:0;padding:12px 4px;border-radius:0}
+nav button.on{color:var(--ac);font-weight:700}
+input,select,button{font:inherit;border-radius:10px;border:1px solid var(--ln);padding:9px 12px;background:var(--card);color:var(--tx)}
+button{background:var(--ac);color:#fff;border:0;cursor:pointer}
+.row{display:flex;gap:8px;margin:8px 0}.row input{flex:1;min-width:0}
+.card,.msg{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px 14px;margin:8px 0;overflow-wrap:anywhere}
+.msg{white-space:pre-wrap;unicode-bidi:plaintext;max-width:90%;width:fit-content}
+.me{background:var(--ac);color:#fff;margin-inline-start:auto}
+a{color:var(--ac)}small{color:var(--mu)}img{max-width:100%;border-radius:10px}
+#composer{position:sticky;bottom:0;background:var(--bg);padding:4px 0}
+</style>
+</head>
+<body>
+<header>● Dot</header>
+<main>
+<section id="chat" class="on">
+  <div class="row">
+    <select id="mode">
+      <option value="chat">سوالف</option>
+      <option value="english">أستاذ إنجليزي</option>
+    </select>
+    <select id="level"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option></select>
+    <button id="clear">مسح</button>
+  </div>
+  <div id="log"></div>
+  <div id="composer" class="row"><input id="q" dir="auto" placeholder="اكتب هنا، أو الصق رابط يوتيوب"><button id="send">إرسال</button></div>
+</section>
+<section id="videos">
+  <div class="row"><input id="vq" dir="auto" placeholder="مثلاً: present perfect أو اسم قناة"><button id="vs">فيديوهات</button></div>
+  <div class="row"><button id="cs">دوّر قنوات</button></div>
+  <div id="vres"></div>
+</section>
+<section id="follow">
+  <div class="card">
+    <div class="row"><select id="ftype"><option value="yt">قناة يوتيوب</option><option value="web">أي شي (بحث بالويب)</option></select></div>
+    <div class="row"><input id="fname" dir="auto" placeholder="@channel أو: الحلقة 2 من ..."></div>
+    <div class="row"><input id="fkey" dir="auto" placeholder="كلمة بالعنوان (اختياري، للقنوات)"></div>
+    <div class="row"><button id="fadd">تابع</button><button id="fcheck">افحص هسه</button><button id="perm">فعّل الإشعارات</button></div>
+    <small>الفحص يصير من تفتح التطبيق، وكل 30 دقيقة طالما هو مفتوح.</small>
+  </div>
+  <div id="flist"></div>
+</section>
+<section id="settings">
+  <div class="card">
+    <b>مفتاح Gemini</b> <small>(من <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">AI Studio</a>)</small>
+    <div class="row"><input id="gkey" type="password"></div>
+    <b>مفتاح YouTube Data API v3</b> <small>(من <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Google Cloud</a>)</small>
+    <div class="row"><input id="ykey" type="password"></div>
+    <div class="row"><button id="save">حفظ</button></div>
+    <small id="status">المفاتيح تنحفظ بهذا الجهاز فقط. لا تشاركها ويه أحد.</small>
+  </div>
+</section>
+</main>
+<nav>
+  <button data-t="chat" class="on">المحادثة</button><button data-t="videos">الفيديوهات</button><button data-t="follow">المتابعة</button><button data-t="settings">الإعدادات</button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
